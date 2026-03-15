@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מערכת עזר — הערכה ופיתוח מש״א מכבי 2026</title>
+<style>
+/* ─── RESET ─── */
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-family:'Segoe UI',Arial,sans-serif;font-size:15px;background:#f0f2f7;color:#1c2534;direction:rtl}
+a{text-decoration:none}
+/* ─── VARIABLES ─── */
+:root{
+  --blue:#005BAC;--blue2:#1e72c8;--bluel:#deedfb;--bluexl:#f0f7ff;
+  --teal:#007E9E;--teall:#ddf0f5;
+  --green:#1a8a5a;--greenl:#e2f5ec;
+  --amber:#b86c00;--amberl:#fff0d6;
+  --red:#b02828;--redl:#fdecea;
+  --purple:#5535a8;--purplel:#ede8fb;
+  --gray:#4a5568;--grayl:#f2f4f7;--graye:#dde2ea;
+}
+/* ─── LAYOUT ─── */
+#header{background:var(--blue);color:#fff;padding:0 20px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:99;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+#header .brand{display:flex;align-items:center;gap:10px}
+#header .logo{width:36px;height:36px;background:rgba(255,255,255,.18);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+#header .htitle{font-size:14px;font-weight:700;line-height:1.2}
+#header .hsub{font-size:11px;opacity:.65}
+.hbtn{background:rgba(255,255,255,.15);border:none;color:#fff;padding:7px 14px;border-radius:20px;cursor:pointer;font-size:13px;font-family:inherit;display:flex;align-items:center;gap:5px}
+.hbtn:hover{background:rgba(255,255,255,.25)}
+
+#body{display:flex;min-height:calc(100vh - 56px)}
+
+/* ─── SIDEBAR ─── */
+#sidebar{width:210px;flex-shrink:0;background:#fff;border-left:1px solid var(--graye);padding:12px 8px;display:flex;flex-direction:column;gap:3px}
+.nitem{width:100%;display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:8px;border:none;background:none;cursor:pointer;font-size:13px;color:var(--gray);font-family:inherit;text-align:right;transition:all .15s}
+.nitem:hover{background:var(--bluel);color:var(--blue)}
+.nitem.on{background:var(--blue);color:#fff;font-weight:600}
+.nitem .ni{font-size:16px}
+.ndiv{height:1px;background:var(--graye);margin:5px 4px}
+
+/* ─── MOBILE NAV ─── */
+#mobnav{display:none;background:#fff;border-bottom:1px solid var(--graye);padding:8px 12px;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#mobnav::-webkit-scrollbar{display:none}
+.mbtn{flex-shrink:0;padding:7px 14px;border-radius:20px;border:1.5px solid var(--graye);background:#fff;cursor:pointer;font-size:12px;font-family:inherit;color:var(--gray);white-space:nowrap}
+.mbtn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* ─── CONTENT ─── */
+#content{flex:1;padding:20px;min-width:0;overflow:auto}
+.pg{display:none}
+.pg.on{display:block}
+
+/* ─── TYPOGRAPHY ─── */
+.ptitle{font-size:21px;font-weight:700;margin-bottom:3px}
+.psub{font-size:13px;color:var(--gray);margin-bottom:20px}
+.stitle{font-size:14px;font-weight:700;padding-bottom:7px;border-bottom:2px solid var(--bluel);margin:16px 0 10px;display:flex;align-items:center;gap:7px}
+
+/* ─── CARDS ─── */
+.card{background:#fff;border-radius:12px;box-shadow:0 1px 8px rgba(0,0,0,.07);padding:18px 20px;margin-bottom:14px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:20px}
+.pcrd{background:#fff;border-radius:12px;box-shadow:0 1px 8px rgba(0,0,0,.07);cursor:pointer;border:2px solid transparent;transition:all .18s;overflow:hidden}
+.pcrd:hover{box-shadow:0 4px 20px rgba(0,0,0,.12);transform:translateY(-2px);border-color:var(--blue)}
+.pcrd-top{padding:16px;display:flex;align-items:flex-start;gap:12px}
+.pcrd-ico{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.pcrd-title{font-size:15px;font-weight:700;margin-bottom:2px}
+.pcrd-sub{font-size:12px;color:var(--gray)}
+.pcrd-foot{padding:9px 16px;border-top:1px solid var(--graye);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--gray)}
+
+/* ─── BADGES ─── */
+.bdg{display:inline-flex;padding:2px 8px;border-radius:9999px;font-size:11px;font-weight:700;white-space:nowrap}
+.bg-blue{background:var(--bluel);color:var(--blue)}
+.bg-green{background:var(--greenl);color:var(--green)}
+.bg-amber{background:var(--amberl);color:var(--amber)}
+.bg-red{background:var(--redl);color:var(--red)}
+.bg-gray{background:var(--grayl);color:var(--gray)}
+.bg-purple{background:var(--purplel);color:var(--purple)}
+.bg-teal{background:var(--teall);color:var(--teal)}
+
+/* ─── ALERTS ─── */
+.al{border-radius:8px;padding:10px 13px;font-size:13px;display:flex;gap:8px;align-items:flex-start;line-height:1.5;margin-top:10px}
+.al-b{background:var(--bluel);color:var(--blue)}
+.al-g{background:var(--greenl);color:var(--green)}
+.al-a{background:var(--amberl);color:var(--amber)}
+.al-r{background:var(--redl);color:var(--red)}
+
+/* ─── ACCORDION ─── */
+.acc{border:1px solid var(--graye);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.acc-h{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;background:#fff;user-select:none}
+.acc-h:hover{background:var(--grayl)}
+.acc-n{width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.acc-t{flex:1;font-size:14px;font-weight:600}
+.acc-arr{font-size:11px;color:var(--gray);transition:transform .2s;flex-shrink:0}
+.acc-b{display:none;padding:14px 16px;background:var(--bluexl);border-top:1px solid var(--graye)}
+.acc.open .acc-arr{transform:rotate(180deg)}
+.acc.open .acc-b{display:block}
+
+/* ─── STEPS ─── */
+.steps{display:flex;flex-direction:column;gap:9px;margin:8px 0}
+.step{display:flex;gap:11px;align-items:flex-start}
+.snum{width:27px;height:27px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px}
+.stxt{font-size:14px;flex:1;padding-top:3px;line-height:1.5}
+
+/* ─── STATUS CARDS ─── */
+.stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px;margin:10px 0}
+.stcrd{border-radius:10px;padding:12px 14px;border:1.5px solid transparent;cursor:pointer;transition:all .15s}
+.stcrd:hover{transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.st-main{font-size:13px;font-weight:800;margin-bottom:2px}
+.st-sub{font-size:12px;font-weight:600;margin-bottom:6px}
+.st-desc{font-size:12px;line-height:1.5}
+
+/* ─── PROBLEMS ─── */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:16px}
+.prob{background:#fff;border-radius:12px;border:1.5px solid var(--graye);padding:16px;cursor:pointer;text-align:center;transition:all .15s}
+.prob:hover{border-color:var(--blue);background:var(--bluel)}
+.prob.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.prob .pico{font-size:30px;margin-bottom:8px}
+.prob .ptxt{font-size:13px;font-weight:600;line-height:1.4}
+.solbox{background:#fff;border:2px solid var(--blue);border-radius:12px;padding:18px 20px;margin-top:4px}
+.sol-t{font-size:15px;font-weight:700;color:var(--blue);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+
+/* ─── REPORT STEPS ─── */
+.rsteps{display:flex;flex-direction:column;gap:0;margin:12px 0}
+.rs{display:flex;gap:14px;padding-bottom:20px;position:relative}
+.rs:last-child{padding-bottom:0}
+.rs:not(:last-child)::after{content:'';position:absolute;right:14px;top:30px;bottom:0;width:2px;background:var(--bluel)}
+.rs-n{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;z-index:1}
+.rs-t{font-size:14px;font-weight:700;margin-bottom:2px}
+.rs-d{font-size:13px;color:var(--gray)}
+
+/* ─── ROLE CARDS ─── */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:12px 0}
+.rcrd{border-radius:12px;padding:16px;text-align:center}
+.rcrd .rico{font-size:30px;margin-bottom:8px}
+.rcrd .rt{font-size:14px;font-weight:700;margin-bottom:4px}
+.rcrd .rd{font-size:12px;line-height:1.5;opacity:.85}
+
+/* ─── SEARCH ─── */
+.sbar{display:flex;gap:8px;margin-bottom:14px}
+.sinput{flex:1;padding:11px 15px;border:1.5px solid var(--graye);border-radius:10px;font-size:14px;font-family:inherit;direction:rtl;background:#fff;color:#1c2534;transition:border .15s}
+.sinput:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,91,172,.08)}
+.sbtn{padding:11px 20px;background:var(--blue);color:#fff;border:none;border-radius:10px;cursor:pointer;font-size:14px;font-weight:700;font-family:inherit;white-space:nowrap}
+.sbtn:hover{background:var(--blue2)}
+.qchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.qc{padding:5px 12px;border-radius:20px;border:1px solid var(--graye);background:#fff;cursor:pointer;font-size:12px;color:var(--gray)}
+.qc:hover{border-color:var(--blue);color:var(--blue);background:var(--bluel)}
+.sres{background:#fff;border-radius:12px;padding:16px 18px;margin-bottom:10px;border-right:4px solid var(--blue);box-shadow:0 1px 6px rgba(0,0,0,.06)}
+.sres-t{font-size:14px;font-weight:700;color:var(--blue);margin-bottom:6px}
+.sres-b{font-size:13px;color:var(--gray);line-height:1.6}
+.sres-go{margin-top:8px}
+.sres-go button{padding:5px 13px;border-radius:20px;border:1px solid var(--blue);background:var(--bluel);color:var(--blue);cursor:pointer;font-size:12px;font-family:inherit}
+
+/* ─── DATE CALC ─── */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.chip{padding:8px 16px;border-radius:20px;border:1.5px solid var(--graye);cursor:pointer;font-size:13px;font-weight:500;background:#fff;color:var(--gray);transition:all .15s;display:flex;align-items:center;gap:5px;font-family:inherit}
+.chip:hover{border-color:var(--blue);color:var(--blue);background:var(--bluel)}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.drow{display:flex;align-items:center;gap:10px;background:var(--grayl);border-radius:10px;padding:12px 14px;margin-bottom:14px;flex-wrap:wrap}
+.drow label{font-size:13px;font-weight:600;white-space:nowrap;flex-shrink:0}
+.dins{display:flex;gap:6px;align-items:center;margin-right:auto}
+.dsel{padding:7px 10px;border:1px solid var(--graye);border-radius:8px;font-size:13px;background:#fff;color:#1c2534;font-family:inherit;cursor:pointer}
+.dsel:focus{outline:none;border-color:var(--blue)}
+.dsel-d{width:68px}.dsel-m{width:112px}.dsel-y{width:84px}
+.dsep{color:var(--gray);font-size:13px}
+.drb{background:#fff;border-radius:12px;box-shadow:0 1px 8px rgba(0,0,0,.07);margin-bottom:10px;overflow:hidden}
+.drb-hd{padding:11px 15px;display:flex;align-items:center;gap:10px}
+.drb-ico{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.drb-t{font-size:14px;font-weight:700}
+.drb-s{font-size:11px;margin-top:1px}
+.drb-bd{border-top:1px solid var(--graye);padding:12px 15px}
+.drow2{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--graye);font-size:13px;gap:8px}
+.drow2:last-of-type{border-bottom:none}
+.dl{color:var(--gray)}
+.dv{font-weight:700;direction:ltr;white-space:nowrap}
+.fl{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.fi{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:var(--grayl);font-size:12px}
+.fi.pri{background:var(--bluel);border:1px solid rgba(0,91,172,.15)}
+.fbg{padding:2px 7px;border-radius:9999px;font-size:10px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.fg{background:var(--greenl);color:var(--green)}
+.fb{background:var(--bluel);color:var(--blue)}
+.fa{background:var(--amberl);color:var(--amber)}
+.fgr{background:var(--grayl);color:var(--gray)}
+.fp{background:var(--purplel);color:var(--purple)}
+.fn{flex:1}
+.fnote{font-size:10px;color:var(--gray)}
+
+.t-blue .drb-hd{background:var(--bluel)}.t-blue .drb-ico{background:var(--blue);color:#fff}.t-blue .drb-t{color:var(--blue)}.t-blue .drb-s{color:var(--blue2)}.t-blue .dv{color:var(--blue)}
+.t-teal .drb-hd{background:var(--teall)}.t-teal .drb-ico{background:var(--teal);color:#fff}.t-teal .drb-t{color:var(--teal)}.t-teal .drb-s{color:var(--teal)}.t-teal .dv{color:var(--teal)}
+.t-purple .drb-hd{background:var(--purplel)}.t-purple .drb-ico{background:var(--purple);color:#fff}.t-purple .drb-t{color:var(--purple)}.t-purple .drb-s{color:var(--purple)}.t-purple .dv{color:var(--purple)}
+
+/* ─── DETAIL VIEW ─── */
+.back{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:20px;border:1px solid var(--graye);background:#fff;cursor:pointer;font-size:13px;color:var(--gray);font-family:inherit;margin-bottom:16px}
+.back:hover{background:var(--grayl)}
+.parts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pt{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:500}
+.pt-g{background:var(--greenl);color:var(--green)}
+.pt-b{background:var(--bluel);color:var(--blue)}
+.pt-a{background:var(--amberl);color:var(--amber)}
+.pt-gr{background:var(--grayl);color:var(--gray)}
+.pt-p{background:var(--purplel);color:var(--purple)}
+.chapters{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.ch{padding:5px 12px;border-radius:8px;font-size:13px;border:1px solid var(--graye);background:var(--grayl);display:flex;align-items:center;gap:5px}
+.must-tag{font-size:10px;padding:1px 6px;border-radius:9999px;background:var(--amberl);color:var(--amber);font-weight:700}
+.new-tag{font-size:10px;padding:1px 6px;border-radius:9999px;background:var(--bluel);color:var(--blue);font-weight:700}
+.flist{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.fitem{display:flex;align-items:center;gap:10px;padding:9px 13px;border-radius:9px;background:var(--grayl);font-size:13px}
+.fitem.pri{background:var(--bluel);border:1px solid rgba(0,91,172,.15)}
+.fnote2{font-size:11px;color:var(--gray);margin-right:auto}
+.fitem.pri .fnote2{color:var(--blue);opacity:.7}
+.sts-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 12px;background:var(--bluel);border-radius:8px;margin-top:10px;font-size:13px}
+
+/* contact */
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+@media(max-width:500px){.contacts{grid-template-columns:1fr}}
+.cbox{background:var(--bluel);border-radius:9px;padding:12px 14px}
+.cn{font-size:13px;font-weight:700;color:var(--blue);margin-bottom:2px}
+.ct{font-size:12px;color:var(--gray);margin-bottom:3px}
+.cph{font-size:13px;font-weight:700;color:var(--blue)}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{background:var(--blue);color:#fff;padding:9px 12px;text-align:right}
+.tbl th:first-child{border-radius:0 8px 0 0}
+.tbl th:last-child{border-radius:8px 0 0 0}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--graye)}
+.tbl tr:nth-child(even) td{background:var(--bluexl)}
+
+/* divider */
+.div{height:1px;background:var(--graye);margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.hl{background:rgba(0,91,172,.1);border-radius:4px;padding:1px 4px;color:var(--blue);font-weight:700}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:680px){
+  #sidebar{display:none}
+  #mobnav{display:flex}
+  #content{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<div id="header">
+  <div class="brand">
+    <div class="logo">🏥</div>
+    <div><div class="htitle">מערכת עזר — הערכה ופיתוח</div><div class="hsub">מש״א מכבי שירותי בריאות · 2026</div></div>
+  </div>
+  <button class="hbtn" onclick="nav('search')">🔍 חיפוש</button>
+</div>
+
+<!-- ═══ MOBILE NAV ═══ -->
+<div id="mobnav">
+  <button class="mbtn on" onclick="nav('processes')">תהליכים</button>
+  <button class="mbtn" onclick="nav('manage')">ניהול</button>
+  <button class="mbtn" onclick="nav('statuses')">סטאטוסים</button>
+  <button class="mbtn" onclick="nav('issues')">תקלות</button>
+  <button class="mbtn" onclick="nav('reports')">דוחות</button>
+  <button class="mbtn" onclick="nav('role')">תפקיד רכזת</button>
+  <button class="mbtn" onclick="nav('search')">חיפוש</button>
+</div>
+
+<div id="body">
+
+<!-- ═══ SIDEBAR ═══ -->
+<div id="sidebar">
+  <button class="nitem on" id="sn-processes" onclick="nav('processes')"><span class="ni">📋</span>תהליכי הערכה</button>
+  <button class="nitem" id="sn-manage" onclick="nav('manage')"><span class="ni">⚙️</span>ניהול התהליך</button>
+  <button class="nitem" id="sn-statuses" onclick="nav('statuses')"><span class="ni">🔄</span>סטאטוסים</button>
+  <div class="ndiv"></div>
+  <button class="nitem" id="sn-issues" onclick="nav('issues')"><span class="ni">🛠️</span>טיפול בתקלות</button>
+  <button class="nitem" id="sn-reports" onclick="nav('reports')"><span class="ni">📊</span>דוחות</button>
+  <div class="ndiv"></div>
+  <button class="nitem" id="sn-role" onclick="nav('role')"><span class="ni">👩‍💼</span>תפקיד רכזת</button>
+  <button class="nitem" id="sn-search" onclick="nav('search')"><span class="ni">🔍</span>חיפוש מידע</button>
+</div>
+
+<!-- ═══ CONTENT ═══ -->
+<div id="content">
+
+<!-- ════════════════════════════════
+     PAGE 1 — תהליכי הערכה
+════════════════════════════════ -->
+<div class="pg on" id="pg-processes">
+  <div id="proc-list-view">
+    <div class="ptitle">תהליכי הערכה ופיתוח</div>
+    <div class="psub">לחץ/י על תהליך לפרטים מלאים כולל פרקים, מעריכים וסטאטוסים</div>
+    <div class="cgrid">
+      <div class="pcrd" onclick="showDetail('annual')">
+        <div class="pcrd-top"><div class="pcrd-ico" style="background:#deedfb">📋</div><div><div class="pcrd-title">הערכה שנתית</div><div class="pcrd-sub">עובדים קבועים · תהליך שנתי</div></div></div>
+        <div class="pcrd-foot"><span>3 מעריכים</span><span class="bdg bg-blue">קבועים</span></div>
+      </div>
+      <div class="pcrd" onclick="showDetail('new_emp')">
+        <div class="pcrd-top"><div class="pcrd-ico" style="background:#ddf0f5">🌱</div><div><div class="pcrd-title">עובד/ת חדש/ה</div><div class="pcrd-sub">3 חודשים ממועד תחילת מעמד זמני</div></div></div>
+        <div class="pcrd-foot"><span>2 מעריכים</span><span class="bdg bg-teal">זמניים</span></div>
+      </div>
+      <div class="pcrd" onclick="showDetail('toward_year')">
+        <div class="pcrd-top"><div class="pcrd-ico" style="background:#deedfb">📅</div><div><div class="pcrd-title">לקראת שנה</div><div class="pcrd-sub">9 חודשים ממועד תחילת מעמד זמני</div></div></div>
+        <div class="pcrd-foot"><span>4 מעריכים</span><span class="bdg bg-teal">זמניים</span></div>
+      </div>
+      <div class="pcrd" onclick="showDetail('toward_perm')">
+        <div class="pcrd-top"><div class="pcrd-ico" style="background:#ede8fb">🏁</div><div><div class="pcrd-title">לקראת קביעות</div><div class="pcrd-sub">32 חודשים (כלל) · 22 חודשים (רופאים)</div></div></div>
+        <div class="pcrd-foot"><span>5 מעריכים + מש״א</span><span class="bdg bg-purple">זמניים</span></div>
+      </div>
+    </div>
+
+    <!-- DATE CALC -->
+    <div class="card">
+      <div class="stitle">📅 מחשבון תאריכים — הזן/י תאריך תחילה וקבל/י את כל המועדים</div>
+      <div class="chips">
+        <button class="chip" id="dc-annual" onclick="dcPick('annual')">🏅 שנתי — קבועים</button>
+        <button class="chip" id="dc-new_emp" onclick="dcPick('new_emp')">🌱 עובד/ת חדש/ה</button>
+        <button class="chip" id="dc-toward_year" onclick="dcPick('toward_year')">📅 לקראת שנה</button>
+        <button class="chip" id="dc-toward_perm" onclick="dcPick('toward_perm')">🏁 לקראת קביעות</button>
+      </div>
+      <div class="drow" id="dcRow" style="display:none">
+        <label id="dcLbl">📆 תאריך:</label>
+        <div class="dins">
+          <select class="dsel dsel-y" id="dcY" onchange="dcCalc()"></select>
+          <span class="dsep">/</span>
+          <select class="dsel dsel-m" id="dcM" onchange="dcCalc()">
+            <option value="1">ינואר</option><option value="2">פברואר</option><option value="3">מרץ</option>
+            <option value="4">אפריל</option><option value="5">מאי</option><option value="6">יוני</option>
+            <option value="7">יולי</option><option value="8">אוגוסט</option><option value="9">ספטמבר</option>
+            <option value="10">אוקטובר</option><option value="11">נובמבר</option><option value="12">דצמבר</option>
+          </select>
+          <span class="dsep">/</span>
+          <select class="dsel dsel-d" id="dcD" onchange="dcCalc()"></select>
+        </div>
+      </div>
+      <div id="dcRes"></div>
+    </div>
+  </div>
+  <div id="proc-detail-view" style="display:none"></div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE 2 — ניהול התהליך
+════════════════════════════════ -->
+<div class="pg" id="pg-manage">
+  <div class="ptitle">ניהול התהליך</div>
+  <div class="psub">הוראות שלב-אחר-שלב לכל פעולה במערכת SAP</div>
+
+  <div class="acc" id="a1">
+    <div class="acc-h" onclick="toggleAcc('a1')"><div class="acc-n">1</div><div class="acc-t">פתיחת טופס הערכה חדש</div><div class="acc-arr">▼</div></div>
+    <div class="acc-b">
+      <div class="al al-b">💡 פותחים <strong>רק</strong> את טופס מנהל/ת ישיר/ה — שאר הטפסים נוצרים אוטומטית.</div>
+      <div class="steps" style="margin-top:12px">
+        <div class="step"><div class="snum">1</div><div class="stxt">כניסה למסך ניהול ההערכות ב-SAP</div></div>
+        <div class="step"><div class="snum">2</div><div class="stxt">בחירת <strong>הקמת מסמך הערכה חדש</strong></div></div>
+        <div class="step"><div class="snum">3</div><div class="stxt">הגדרת שם העובד/ת ושם מנהל/ת ישיר/ה</div></div>
+        <div class="step"><div class="snum">4</div><div class="stxt">קביעת תאריכי התהליך:<br><span style="color:var(--gray);font-size:13px">שנתי: 1.1 עד 31.12 | זמניים: תאריך סיום זמניות</span></div></div>
+        <div class="step"><div class="snum">5</div><div class="stxt">הגדרת סטאטוס: ראשי <span class="hl">ממתין להערכה</span> + משני <span class="hl">שיוך מעריך מקצועי</span></div></div>
+        <div class="step"><div class="snum">6</div><div class="stxt">לחיצה על <strong>שמירה</strong> ווידוא שהסטאטוס תקין</div></div>
+      </div>
+      <div class="al al-a" style="margin-top:10px">⚠️ הערכת עובד חדש — סטאטוס משני: <strong>ממתין להערכה</strong> (ללא שיוך מקצועי)</div>
+    </div>
+  </div>
+
+  <div class="acc" id="a2">
+    <div class="acc-h" onclick="toggleAcc('a2')"><div class="acc-n">2</div><div class="acc-t">שינוי מנהל/ת בטופס קיים</div><div class="acc-arr">▼</div></div>
+    <div class="acc-b">
+      <div class="steps">
+        <div class="step"><div class="snum">1</div><div class="stxt">כניסה לטופס הרלוונטי</div></div>
+        <div class="step"><div class="snum">2</div><div class="stxt">לחיצה על <strong>שינוי נתוני כותרת</strong></div></div>
+        <div class="step"><div class="snum">3</div><div class="stxt">לחיצה על כפתור <strong>ערוך</strong></div></div>
+        <div class="step"><div class="snum">4</div><div class="stxt">בחירת מנהל/ת חדש/ה → לחיצה על שמירה</div></div>
+        <div class="step"><div class="snum">5</div><div class="stxt">לחיצה נוספת על כפתור <strong>שמירה</strong> לאישור סופי</div></div>
+      </div>
+      <div class="al al-b">💡 שינוי מנהל/ת ישיר/ה בטופס הוא באחריות מנהל/ת מש"א</div>
+    </div>
+  </div>
+
+  <div class="acc" id="a3">
+    <div class="acc-h" onclick="toggleAcc('a3')"><div class="acc-n">3</div><div class="acc-t">שינוי סטאטוס מסמך</div><div class="acc-arr">▼</div></div>
+    <div class="acc-b">
+      <div class="al al-b">💡 בכל שינוי סטאטוס — יש לוודא גם סטאטוס ראשי וגם משני.</div>
+      <div class="steps" style="margin-top:10px">
+        <div class="step"><div class="snum">1</div><div class="stxt">כניסה למסמך ההערכה הרלוונטי</div></div>
+        <div class="step"><div class="snum">2</div><div class="stxt">בחירת <strong>שינוי סטאטוס</strong></div></div>
+        <div class="step"><div class="snum">3</div><div class="stxt">הגדרת סטאטוס ראשי + סטאטוס משני (ראה טבלת סטאטוסים)</div></div>
+        <div class="step"><div class="snum">4</div><div class="stxt">שמירה ווידוא</div></div>
+      </div>
+      <div class="al al-a">⚠️ סטאטוס <strong>נדחה</strong> — לטופס מנהל/ת מקצועי/ת שנפתח בטעות בלבד. הטופס ייסגר אוטומטית.</div>
+    </div>
+  </div>
+
+  <div class="acc" id="a4">
+    <div class="acc-h" onclick="toggleAcc('a4')"><div class="acc-n">4</div><div class="acc-t">סגירת טפסים — נסגר ולא הושלם</div><div class="acc-arr">▼</div></div>
+    <div class="acc-b">
+      <div class="al al-r">🚫 חל <strong>איסור מוחלט</strong> למחוק טפסים — סגירה בלבד!</div>
+      <div class="stitle" style="margin-top:12px">✅ סיבות מאושרות לסגירה</div>
+      <div class="steps">
+        <div class="step"><div class="snum">1</div><div class="stxt">מנהל/ת ו/או עובד/ת פחות מ-3 חודשים בתפקיד</div></div>
+        <div class="step"><div class="snum">2</div><div class="stxt">עובד/ת בסטטוס לא פעיל — חל"ת, חל"ד וכיוצ"ב</div></div>
+        <div class="step"><div class="snum">3</div><div class="stxt">אין מעריך/ה זמין/ה — תפקיד מנהל/ת ישיר/ה ללא איוש</div></div>
+        <div class="step"><div class="snum">4</div><div class="stxt">הערכת זמניים בוצעה בחצי השנה האחרונה</div></div>
+      </div>
+      <div class="div"></div>
+      <div class="stitle">📋 אופן הסגירה</div>
+      <div class="steps">
+        <div class="step"><div class="snum">א</div><div class="stxt">סטאטוס ראשי: <span class="hl">הושלם</span> + סטאטוס משני: <span class="hl">נסגר ולא הושלם</span></div></div>
+        <div class="step"><div class="snum">ב</div><div class="stxt">יש לסגור <strong>את כל הטפסים</strong>: אב + עצמי + מקצועי + עקיף + מש"א</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="acc" id="a5">
+    <div class="acc-h" onclick="toggleAcc('a5')"><div class="acc-n">5</div><div class="acc-t">שיוך מעריך מקצועי</div><div class="acc-arr">▼</div></div>
+    <div class="acc-b">
+      <div class="steps">
+        <div class="step"><div class="snum">1</div><div class="stxt">כניסה לטופס מנהל/ת ישיר/ה כשהוא בסטאטוס <span class="hl">שיוך מעריך מקצועי</span></div></div>
+        <div class="step"><div class="snum">2</div><div class="stxt">בחירת המעריך/ה המקצועי/ת מרשימת העובדים</div></div>
+        <div class="step"><div class="snum">3</div><div class="stxt">שמירה — הטופס ייווצר וישלח למעריך/ה אוטומטית</div></div>
+      </div>
+      <div class="al al-b">💡 לביטול שיוך שגוי: דחיית הטופס מתוך הנמען, או שינוי סטאטוס ל"נדחה"</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE 3 — סטאטוסים
+════════════════════════════════ -->
+<div class="pg" id="pg-statuses">
+  <div class="ptitle">סטאטוסים במערכת</div>
+  <div class="psub">המערכת בנויה על סטאטוס ראשי + סטאטוס משני. חובה לוודא התאמה בין שניהם בכל שינוי.</div>
+
+  <div class="card">
+    <div class="stitle">🔵 ממתין להערכה</div>
+    <div class="stgrid">
+      <div class="stcrd" style="background:var(--bluel);border-color:rgba(0,91,172,.2)">
+        <div class="st-main" style="color:var(--blue)">ממתין להערכה</div>
+        <div class="st-sub" style="color:var(--blue2)">שיוך מעריך מקצועי</div>
+        <div class="st-desc">מנהל ישיר מבצע שיוך. סטאטוס ראשון בטופס מנהל ישיר בלבד, בתחילת התהליך.</div>
+      </div>
+      <div class="stcrd" style="background:var(--bluel);border-color:rgba(0,91,172,.2)">
+        <div class="st-main" style="color:var(--blue)">ממתין להערכה</div>
+        <div class="st-sub" style="color:var(--blue2)">ממתין להערכה</div>
+        <div class="st-desc">סטאטוס ראשוני לביצוע הערכה. מוגדר כסטאטוס ראשון בכלל הטפסים הבנים.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="stitle">🟠 בתהליך</div>
+    <div class="stgrid">
+      <div class="stcrd" style="background:var(--amberl);border-color:rgba(184,108,0,.2)">
+        <div class="st-main" style="color:var(--amber)">בתהליך</div>
+        <div class="st-sub" style="color:var(--amber)">בתהליך הערכה</div>
+        <div class="st-desc">מורה על תחילת ביצוע ההערכה. העובד/ת או המעריך/ה פתחו את הטופס ומתחילים למלא.</div>
+      </div>
+      <div class="stcrd" style="background:var(--amberl);border-color:rgba(184,108,0,.2)">
+        <div class="st-main" style="color:var(--amber)">בתהליך</div>
+        <div class="st-sub" style="color:var(--amber)">שיחת הערכה</div>
+        <div class="st-desc">סיום ביצוע ההערכה ללא פרק הסיכום. שלב שיחה בין עובד למנהל. בטופס מנהל ישיר ועצמי בלבד.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="stitle">🟢 הושלם</div>
+    <div class="stgrid">
+      <div class="stcrd" style="background:var(--greenl);border-color:rgba(26,138,90,.2)">
+        <div class="st-main" style="color:var(--green)">הושלם</div>
+        <div class="st-sub" style="color:var(--green)">—</div>
+        <div class="st-desc">טופס בוצע במלואו ונשלח. תהליך ההערכה הסתיים בהצלחה.</div>
+      </div>
+      <div class="stcrd" style="background:var(--greenl);border-color:rgba(26,138,90,.2)">
+        <div class="st-main" style="color:var(--green)">הושלם</div>
+        <div class="st-sub" style="color:var(--green)">נסגר ולא הושלם</div>
+        <div class="st-desc">שימוש מש"א לסגירת טופס ללא מחיקה. בשימוש כאשר קיימת סיבה מאושרת לסגירה.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="stitle">🔴 נדחה <span class="bdg bg-blue" style="margin-right:6px;font-size:11px">חדש 2026</span></div>
+    <div class="stgrid">
+      <div class="stcrd" style="background:var(--redl);border-color:rgba(176,40,40,.2)">
+        <div class="st-main" style="color:var(--red)">נדחה</div>
+        <div class="st-sub" style="color:var(--red)">—</div>
+        <div class="st-desc">לטופס מנהל/ת מקצועי/ת שנפתח בטעות בלבד. לאחר שינוי לסטאטוס זה — הטופס ייסגר אוטומטית.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="stitle">⬛ הכנה</div>
+    <div class="stgrid">
+      <div class="stcrd" style="background:var(--grayl);border-color:var(--graye)">
+        <div class="st-main" style="color:var(--gray)">הכנה</div>
+        <div class="st-sub" style="color:var(--gray)">—</div>
+        <div class="st-desc">שלב מקדים לתהליך. <strong>אין צורך להשתמש בו</strong> — מוגדר אוטומטית.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE 4 — טיפול בתקלות
+════════════════════════════════ -->
+<div class="pg" id="pg-issues">
+  <div class="ptitle">טיפול בתקלות</div>
+  <div class="psub">בחר/י את הבעיה כדי לקבל את הפתרון המומלץ</div>
+  <div class="pgrid">
+    <div class="prob" id="pb-noform" onclick="sol('noform')"><div class="pico">📄</div><div class="ptxt">לא נפתח טופס לעובד/ת</div></div>
+    <div class="prob" id="pb-nodash" onclick="sol('nodash')"><div class="pico">📊</div><div class="ptxt">מנהל/ת לא רואה עובד/ת בדשבורד</div></div>
+    <div class="prob" id="pb-wrongpro" onclick="sol('wrongpro')"><div class="pico">🔗</div><div class="ptxt">שיוך מעריך מקצועי לא תקין</div></div>
+    <div class="prob" id="pb-reopen" onclick="sol('reopen')"><div class="pico">🔓</div><div class="ptxt">טופס הושלם — צריך לפתוח לעריכה</div></div>
+    <div class="prob" id="pb-nosee" onclick="sol('nosee')"><div class="pico">👁️</div><div class="ptxt">מנהל/ת לא רואה טופס אחרי שינוי מנהל</div></div>
+    <div class="prob" id="pb-tech" onclick="sol('tech')"><div class="pico">💻</div><div class="ptxt">טופס לא נשלח / בעיה טכנית</div></div>
+  </div>
+  <div class="solbox" id="solbox" style="display:none"></div>
+
+  <div class="card" style="margin-top:14px">
+    <div class="stitle">📞 אנשי קשר לתמיכה</div>
+    <div class="contacts">
+      <div class="cbox"><div class="cn">ענת אוצ׳קיר</div><div class="ct">פיתוח ארגוני / מערכות מידע</div><div class="cph">052-8212928</div></div>
+      <div class="cbox"><div class="cn">אופיר רובין</div><div class="ct">פיתוח ארגוני / מערכות מידע</div><div class="cph">052-4760112</div></div>
+    </div>
+    <div class="al al-b" style="margin-top:10px">🔧 בעיה טכנית (טופס לא נשלח) → <strong>מרכז התמיכה</strong><br>⚙️ בעיה תהליכית → ניתן לטפל ב-SAP עצמאית</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE 5 — דוחות
+════════════════════════════════ -->
+<div class="pg" id="pg-reports">
+  <div class="ptitle">דוחות</div>
+  <div class="psub">הפקת דוחות מהמערכת לניהול ומעקב שוטף</div>
+
+  <div class="card">
+    <div class="stitle">📊 שלבי הוצאת דוח מחוזי</div>
+    <div class="rsteps">
+      <div class="rs"><div class="rs-n">1</div><div><div class="rs-t">כניסה למסך הדוחות</div><div class="rs-d">לחיצה על כפתור "המדרגות" (Ladders) ב-SAP</div></div></div>
+      <div class="rs"><div class="rs-n">2</div><div><div class="rs-t">הזנת שם הווריאנט</div><div class="rs-d">כתיבת <span class="hl">RUBIN_OF</span> בשדה השם ולחיצה על שמירה</div></div></div>
+      <div class="rs"><div class="rs-n">3</div><div><div class="rs-t">בחירת הווריאנט</div><div class="rs-d">בחירה מהרשימה לפי "תיאור קצר" בטבלה למטה</div></div></div>
+      <div class="rs"><div class="rs-n">4</div><div><div class="rs-t">אישור ושמירה</div><div class="rs-d">לחיצה על כפתור אישור, ולאחר מכן שמירה נוספת</div></div></div>
+      <div class="rs"><div class="rs-n">5</div><div><div class="rs-t">הגדרת אזור עובדים</div><div class="rs-d">הגדרת האזור / המחוז הרלוונטי</div></div></div>
+      <div class="rs"><div class="rs-n">6</div><div><div class="rs-t">הרצת הדוח</div><div class="rs-d">לחיצה על כפתור ריצה לקבלת הנתונים</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="stitle">📋 טבלת הווריאנטים</div>
+    <div style="overflow-x:auto">
+      <table class="tbl">
+        <thead><tr><th>תהליך</th><th>סוג דוח</th><th>תיאור</th><th>שם וריאנט</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="2"><span class="bdg bg-blue">שנתי</span></td><td>סטאטוס — מנהל ישיר</td><td>דוח סטאטוס מחוזי</td><td style="font-family:monospace;font-size:12px">שנתי - סטאטוס</td></tr>
+          <tr><td>סטאטוס — כלל הערכות</td><td>דוח מלא</td><td style="font-family:monospace;font-size:12px">שנתי מלא</td></tr>
+          <tr><td rowspan="3"><span class="bdg bg-amber">זמניים</span></td><td>סטאטוס — מנהל ישיר</td><td>דוח סטאטוס מחוזי</td><td style="font-family:monospace;font-size:12px">סטאטוס - זמניים</td></tr>
+          <tr><td>סטאטוס — כלל הערכות</td><td>דוח מלא</td><td style="font-family:monospace;font-size:12px">זמניים מלא</td></tr>
+          <tr><td>המלצה</td><td>דוח המלצה לזמניים</td><td style="font-size:12px;color:var(--gray)">יפורסם לקראת עלייה לאוויר</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="al al-a" style="margin-top:10px">⚠️ שמות הווריאנטים ישתנו ויותאמו לשני התהליכים — יפורסמו לפני העלייה לאוויר.</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE 6 — תפקיד רכזת
+════════════════════════════════ -->
+<div class="pg" id="pg-role">
+  <div class="ptitle">תפקיד רכזת מש״א</div>
+  <div class="psub">אזורי האחריות ומשימות הליבה בתהליך ההערכה</div>
+
+  <div class="rgrid">
+    <div class="rcrd" style="background:var(--bluel)"><div class="rico">📋</div><div class="rt" style="color:var(--blue)">ניהול תהליך</div><div class="rd" style="color:var(--blue)">ניהול תהליך שנתי וזמניים במערכת. מעקב ובקרה שוטפים.</div></div>
+    <div class="rcrd" style="background:var(--greenl)"><div class="rico">✅</div><div class="rt" style="color:var(--green)">מעקב מילוי</div><div class="rd" style="color:var(--green)">וידוא מילוי שאלונים וביצוע תקין של כל שלבי התהליך.</div></div>
+    <div class="rcrd" style="background:var(--amberl)"><div class="rico">⚙️</div><div class="rt" style="color:var(--amber)">תפעול SAP</div><div class="rd" style="color:var(--amber)">תפעול מערכת ההערכה וה-SAP — פתיחה, שינויים, סגירה.</div></div>
+    <div class="rcrd" style="background:var(--purplel)"><div class="rico">🛠️</div><div class="rt" style="color:var(--purple)">טיפול בתקלות</div><div class="rd" style="color:var(--purple)">פניות דרך מרכז התמיכה ועבודה עם פיתוח ארגוני.</div></div>
+    <div class="rcrd" style="background:var(--teall)"><div class="rico">📊</div><div class="rt" style="color:var(--teal)">הפקת דוחות</div><div class="rd" style="color:var(--teal)">הוצאת דוחות מעקב, ניתוח נתונים, תובנות ארגוניות.</div></div>
+    <div class="rcrd" style="background:var(--grayl)"><div class="rico">🤝</div><div class="rt" style="color:var(--gray)">פיתוח ארגוני</div><div class="rd" style="color:var(--gray)">עבודה שוטפת מול היחידה לפיתוח ארגוני.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="stitle">📧 מיילים אוטומטיים מהמערכת</div>
+    <div style="overflow-x:auto">
+      <table class="tbl">
+        <thead><tr><th>#</th><th>נושא</th><th>נמען</th><th>תדירות</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>סטטוס התקדמות תהליך</td><td>מנהלים ישירים</td><td><span class="bdg bg-blue">שבועי</span></td></tr>
+          <tr><td>2</td><td>משימות פתוחות</td><td>כלל המעריכים</td><td><span class="bdg bg-amber">חודשי</span></td></tr>
+          <tr><td>3</td><td>הזמנה להערכה מקצועית</td><td>מעריכים מקצועיים</td><td><span class="bdg bg-blue">שינוי סטטוס</span></td></tr>
+          <tr><td>4</td><td>תזכורת הערכה עצמית</td><td>עובדים שטרם מילאו</td><td><span class="bdg bg-blue">שבועי</span></td></tr>
+          <tr><td>5</td><td>סטטוס זמניים למש"א</td><td>מנהלי מש"א סגנים</td><td><span class="bdg bg-amber">כל שבועיים</span></td></tr>
+          <tr><td>6</td><td>סיכום תהליך קביעות</td><td>עובדים זמניים</td><td><span class="bdg bg-blue">שינוי סטטוס</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="stitle">📌 כלים עיקריים לרכזת</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <span class="bdg bg-blue" style="padding:6px 14px;font-size:13px">שינוי סטאטוס מסמך</span>
+      <span class="bdg bg-blue" style="padding:6px 14px;font-size:13px">הקמת מסמך חדש</span>
+      <span class="bdg bg-blue" style="padding:6px 14px;font-size:13px">שינוי מנהל/ת במסמך</span>
+      <span class="bdg bg-blue" style="padding:6px 14px;font-size:13px">סגירת טופס</span>
+      <span class="bdg bg-blue" style="padding:6px 14px;font-size:13px">הוצאת דוחות</span>
+      <span class="bdg bg-blue" style="padding:6px 14px;font-size:13px">שיוך מעריך מקצועי</span>
+      <span class="bdg bg-blue" style="padding:6px 14px;font-size:13px">מעקב מיילים</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     PAGE 7 — חיפוש
+════════════════════════════════ -->
+<div class="pg" id="pg-search">
+  <div class="ptitle">חיפוש מידע</div>
+  <div class="psub">הקלד/י מילת מפתח ומצא/י את ההוראה הרלוונטית</div>
+  <div class="sbar">
+    <input class="sinput" id="si" type="text" placeholder="לדוגמה: איך פותחים טופס, מה עושים אם מנהל לא רואה עובד..." oninput="doSearch()">
+    <button class="sbtn" onclick="doSearch()">🔍 חפש</button>
+  </div>
+  <div style="font-size:12px;color:var(--gray);margin-bottom:6px">חיפושים נפוצים:</div>
+  <div class="qchips">
+    <div class="qc" onclick="qs('פתיחת טופס חדש')">פתיחת טופס חדש</div>
+    <div class="qc" onclick="qs('שינוי מנהל בטופס')">שינוי מנהל בטופס</div>
+    <div class="qc" onclick="qs('מנהל לא רואה עובד')">מנהל לא רואה עובד</div>
+    <div class="qc" onclick="qs('סגירת טופס')">סגירת טופס</div>
+    <div class="qc" onclick="qs('סטאטוס נדחה')">מה זה סטאטוס נדחה</div>
+    <div class="qc" onclick="qs('הוצאת דוח')">הוצאת דוח</div>
+    <div class="qc" onclick="qs('טופס הושלם לפתוח')">טופס הושלם — לפתוח לעריכה</div>
+    <div class="qc" onclick="qs('שיוך מעריך מקצועי')">שיוך מעריך מקצועי</div>
+  </div>
+  <div id="sr"></div>
+</div>
+
+</div><!-- /content -->
+</div><!-- /body -->
+
+<script>
+// ─── NAVIGATION ───
+var PAGES=['processes','manage','statuses','issues','reports','role','search'];
+
+function nav(id){
+  PAGES.forEach(function(p){
+    var el=document.getElementById('pg-'+p);
+    if(el) el.className='pg'+(p===id?' on':'');
+    var sn=document.getElementById('sn-'+p);
+    if(sn) sn.className='nitem'+(p===id?' on':'');
+  });
+  var mbs=document.querySelectorAll('.mbtn');
+  mbs.forEach(function(b,i){ b.className='mbtn'+(PAGES[i]===id?' on':''); });
+}
+
+// ─── ACCORDION ───
+function toggleAcc(id){
+  var el=document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+// ─── PROCESS DATA ───
+var PD={
+  annual:{icon:'📋',title:'הערכה שנתית',sub:'עובדים קבועים · תהליך שנתי',color:'#005BAC',bg:'#deedfb',
+    elig:'ותק מינימלי שנה ממועד כניסה למכבי · דרג ניהולי ללא 5 · עובד/ת פעיל/ה',
+    period:'1.1 עד 31.12 של אותה שנה · יעד ביצוע: חודשיים',
+    parts:[{l:'מנהל/ת ישיר/ה',c:'pt-g'},{l:'עובד/ת',c:'pt-b'},{l:'מנהל/ת מקצועי/ת',c:'pt-a'}],
+    chs:[{t:'הישגים'},{t:'הערכה (דיוק סקאלה)'},{t:'יעדים'},{t:'התפתחות',must:true},{t:'פוטנציאל ניהולי',isnew:true},{t:'סיכום'}],
+    forms:[{n:'הערכה שנתית — מנהל/ת ישיר/ה',r:'מנהל/ת ישיר/ה',c:'fg',pri:true},{n:'הערכה שנתית — עצמית',r:'עובד/ת',c:'fb'},{n:'הערכה שנתית — מנהל/ת מקצועי/ת',r:'מנהל/ת מקצועי/ת',c:'fa'}],
+    sm:'ממתין להערכה',ss:'שיוך מעריך מקצועי',
+    notes:['לאחר פתיחה — לשייך מעריך מקצועי מתוך הטופס','פרק התפתחות — חובה מ-2026','הוספת שאלת פוטנציאל ניהולי — חדש 2026']},
+  new_emp:{icon:'🌱',title:'עובד/ת חדש/ה',sub:'3 חודשים ממועד תחילת מעמד זמני',color:'#007E9E',bg:'#ddf0f5',
+    elig:'עובד/ת זמני/ת · 3 חודשים ממועד תחילת מעמד זמני',
+    period:'תוקף: 3 חודשים מתחילת מעמד · יעד ביצוע: 6 חודשים',
+    parts:[{l:'מנהל/ת ישיר/ה',c:'pt-g'},{l:'עובד/ת',c:'pt-b'}],
+    chs:[{t:'הישגים'},{t:'התפתחות',must:true},{t:'תיאום ציפיות'},{t:'סיכום'}],
+    forms:[{n:'הערכה לעובד/ת חדשה — מנהל/ת ישיר/ה',r:'מנהל/ת ישיר/ה',c:'fg',pri:true},{n:'הערכה לעובד/ת חדשה — עצמית',r:'עובד/ת',c:'fb'}],
+    sm:'ממתין להערכה',ss:'ממתין להערכה',
+    notes:['הערכה מילולית — לא מספרית','פרק התפתחות — חובה','אין שיוך מעריך מקצועי בתהליך זה']},
+  toward_year:{icon:'📅',title:'לקראת שנה',sub:'9 חודשים ממועד תחילת מעמד זמני',color:'#005BAC',bg:'#deedfb',
+    elig:'עובד/ת זמני/ת · 9 חודשים ממועד תחילת מעמד זמני',
+    period:'תוקף: 9 חודשים מתחילת מעמד · יעד ביצוע: 12 חודשים',
+    parts:[{l:'מנהל/ת ישיר/ה',c:'pt-g'},{l:'עובד/ת',c:'pt-b'},{l:'מנהל/ת מקצועי/ת',c:'pt-a'},{l:'מנהל/ת עקיף/ה',c:'pt-gr'}],
+    chs:[{t:'הישגים'},{t:'הערכה (דיוק סקאלה)'},{t:'יעדים'},{t:'התפתחות',must:true},{t:'המלצה',isnew:true},{t:'סיכום'}],
+    forms:[{n:'הערכה לקראת שנה — מנהל/ת ישיר/ה',r:'מנהל/ת ישיר/ה',c:'fg',pri:true},{n:'הערכה לקראת שנה — עצמית',r:'עובד/ת',c:'fb'},{n:'הערכה לקראת שנה — מקצועית',r:'מנהל/ת מקצועי/ת',c:'fa'},{n:'הערכה לקראת שנה — מנהל/ת עקיף/ה',r:'מנהל/ת עקיף/ה',c:'fgr'}],
+    sm:'ממתין להערכה',ss:'שיוך מעריך מקצועי',
+    notes:['כולל המלצה להמשך העסקה — שינוי נוסח 2026','לאחר סיכום שיחה — עובד/ת נחשפ/ת להערכות ללא פרק ההמלצה','פרק התפתחות — חובה']},
+  toward_perm:{icon:'🏁',title:'לקראת קביעות',sub:'32 חודשים (כלל) · 22 חודשים (רופאים)',color:'#5535a8',bg:'#ede8fb',
+    elig:'כלל עובדים: 32 חודשים ממעמד זמני | רופאים: 22 חודשים ממעמד זמני',
+    period:'תוקף: תאריך יעד סיום זמניות · יעד ביצוע: 3 חודשים',
+    parts:[{l:'מנהל/ת ישיר/ה',c:'pt-g'},{l:'עובד/ת',c:'pt-b'},{l:'מנהל/ת מקצועי/ת',c:'pt-a'},{l:'מנהל/ת עקיף/ה',c:'pt-gr'},{l:'מש"א',c:'pt-p'}],
+    chs:[{t:'הישגים'},{t:'הערכה (דיוק סקאלה)'},{t:'יעדים'},{t:'התפתחות',must:true},{t:'המלצה'},{t:'סיכום'},{t:'סיכום מש"א',isnew:true}],
+    forms:[{n:'הערכה לקראת קביעות — מנהל/ת ישיר/ה',r:'מנהל/ת ישיר/ה',c:'fg',pri:true},{n:'הערכה לקראת קביעות — עצמית',r:'עובד/ת',c:'fb'},{n:'הערכה לקראת קביעות — מקצועית',r:'מנהל/ת מקצועי/ת',c:'fa'},{n:'הערכה לקראת קביעות — מנהל/ת עקיף/ה',r:'מנהל/ת עקיף/ה',c:'fgr'},{n:'הערכה לקראת קביעות — מש"א',r:'מש"א',c:'fp'}],
+    sm:'ממתין להערכה',ss:'שיוך מעריך מקצועי',
+    notes:['לאחר מילוי מש"א — נשלח מכתב לעובד/ת','כולל שאלת חיסונים בטופס מש"א','לאחר סיכום — עובד/ת נחשפ/ת ללא פרק ההמלצה','פרק התפתחות — חובה']}
+};
+
+var MONTHS_HE=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+
+function buildDateSelects(idPrefix,onchangeFn){
+  var today=new Date();
+  var cur=today.getFullYear();
+  // Day
+  var dOpts='';
+  for(var i=1;i<=31;i++) dOpts+='<option value="'+i+'"'+(i===15?' selected':'')+'>'+i+'</option>';
+  // Month
+  var mOpts='';
+  MONTHS_HE.forEach(function(m,i){mOpts+='<option value="'+(i+1)+'"'+((i===today.getMonth())?' selected':'')+'>'+m+'</option>';});
+  // Year
+  var yOpts='';
+  for(var y=cur-5;y<=cur+3;y++) yOpts+='<option value="'+y+'"'+(y===cur?' selected':'')+'>'+y+'</option>';
+
+  return '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px">'+
+    '<select id="'+idPrefix+'Y" class="dsel dsel-y" onchange="'+onchangeFn+'" style="width:82px">'+yOpts+'</select>'+
+    '<span class="dsep">/</span>'+
+    '<select id="'+idPrefix+'M" class="dsel dsel-m" onchange="'+onchangeFn+'" style="width:116px">'+mOpts+'</select>'+
+    '<span class="dsep">/</span>'+
+    '<select id="'+idPrefix+'D" class="dsel dsel-d" onchange="'+onchangeFn+'" style="width:68px">'+dOpts+'</select>'+
+  '</div>';
+}
+
+function getDetailDate(){
+  return new Date(
+    +document.getElementById('ddY').value,
+    +document.getElementById('ddM').value-1,
+    +document.getElementById('ddD').value
+  );
+}
+
+function detailCalc(key){
+  var s=getDetailDate();
+  var res=document.getElementById('dd-res');
+  if(!res)return;
+  var h='';
+  var f=dcF, am=dcAM;
+
+  if(key==='annual'){
+    var today=new Date(), yr=today.getFullYear(), oneY=am(s,12);
+    if(today<oneY){
+      var rem=Math.ceil((oneY-today)/(1000*60*60*24*30.5));
+      h='<div class="al al-a">⚠️ העובד/ת עדיין לא עומד/ת בדרישת ותק שנה. נותרו כ-<strong>'+rem+'</strong> חודשים.</div>';
+    } else {
+      var vetekYears=Math.floor((today-s)/(1000*60*60*24*365.25));
+      h=dateRows([
+        {ico:'📅',lbl:'תוקף תהליך',val:'1.1.'+yr+' — 31.12.'+yr,color:'var(--blue)'},
+        {ico:'⏰',lbl:'יעד לביצוע הערכה',val:f(new Date(yr,1,28)),color:'var(--blue)'},
+        {ico:'🏅',lbl:'ותק במכבי',val:vetekYears+' שנים',color:'var(--green)'},
+      ]);
+    }
+  } else if(key==='new_emp'){
+    var c=am(s,3), e=am(s,6);
+    h=dateRows([
+      {ico:'📅',lbl:'חלון פתיחת תהליך',val:f(s)+' — '+f(c),color:'var(--teal)'},
+      {ico:'📌',lbl:'תוקף תהליך (לשים בטופס)',val:f(c),color:'var(--teal)'},
+      {ico:'⏰',lbl:'יעד אחרון לביצוע',val:f(e),color:'var(--amber)'},
+    ]);
+  } else if(key==='toward_year'){
+    var o=am(s,9), e=am(s,12);
+    h=dateRows([
+      {ico:'📅',lbl:'מתי לפתוח תהליך',val:f(o),color:'var(--blue)'},
+      {ico:'📌',lbl:'תוקף תהליך (לשים בטופס)',val:f(o),color:'var(--blue)'},
+      {ico:'⏰',lbl:'יעד אחרון לביצוע',val:f(e),color:'var(--amber)'},
+    ]);
+  } else if(key==='toward_perm'){
+    var og=am(s,32),eg=am(s,35),od=am(s,22),ed=am(s,25);
+    h='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+
+      '<div style="background:var(--purplel);border-radius:10px;padding:12px">'+
+        '<div style="font-size:12px;font-weight:700;color:var(--purple);margin-bottom:8px;display:flex;align-items:center;gap:5px">👥 כלל העובדים</div>'+
+        dateRowsInner([
+          {lbl:'פתיחת תהליך',val:f(og),color:'var(--purple)'},
+          {lbl:'יעד לביצוע',val:f(eg),color:'var(--purple)'},
+        ])+
+      '</div>'+
+      '<div style="background:var(--purplel);border-radius:10px;padding:12px">'+
+        '<div style="font-size:12px;font-weight:700;color:var(--purple);margin-bottom:8px;display:flex;align-items:center;gap:5px">🩺 רופאים</div>'+
+        dateRowsInner([
+          {lbl:'פתיחת תהליך',val:f(od),color:'var(--purple)'},
+          {lbl:'יעד לביצוע',val:f(ed),color:'var(--purple)'},
+        ])+
+      '</div>'+
+    '</div>';
+  }
+  res.innerHTML=h;
+}
+
+function dateRows(rows){
+  return rows.map(function(r){
+    return'<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--graye)">'+
+      '<span style="font-size:13px;color:var(--gray);display:flex;align-items:center;gap:6px">'+r.ico+' '+r.lbl+'</span>'+
+      '<span style="font-size:14px;font-weight:700;direction:ltr;color:'+r.color+'">'+r.val+'</span>'+
+    '</div>';
+  }).join('');
+}
+function dateRowsInner(rows){
+  return rows.map(function(r){
+    return'<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(85,53,168,.1);font-size:13px">'+
+      '<span style="color:var(--gray)">'+r.lbl+'</span>'+
+      '<span style="font-weight:700;direction:ltr;color:'+r.color+'">'+r.val+'</span>'+
+    '</div>';
+  }).join('');
+}
+
+function showDetail(key){
+  var p=PD[key];
+  var partsH=p.parts.map(function(pt){return'<span class="pt '+pt.c+'">'+pt.l+'</span>';}).join('');
+  var chsH=p.chs.map(function(ch){
+    return'<span class="ch">'+ch.t+(ch.must?'<span class="must-tag">חובה</span>':'')+(ch.isnew?'<span class="new-tag">חדש</span>':'')+'</span>';
+  }).join('');
+  var formsH=p.forms.map(function(f){
+    return'<div class="fitem'+(f.pri?' pri':'')+'"><span class="bdg '+f.c+' fbg">'+f.r+'</span><span>'+f.n+'</span>'+(f.pri?'<span class="fnote2">← פותחים רק אותו</span>':'')+'</div>';
+  }).join('');
+  var notesH=p.notes.map(function(n){
+    return'<div style="display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--graye);font-size:13px"><span style="color:var(--blue)">◆</span><span>'+n+'</span></div>';
+  }).join('');
+
+  var dateLabel={
+    annual:'📆 תאריך תחילת תפקיד:',
+    new_emp:'📆 תאריך תחילת מעמד זמני:',
+    toward_year:'📆 תאריך תחילת מעמד זמני:',
+    toward_perm:'📆 תאריך תחילת מעמד זמני:'
+  }[key];
+
+  document.getElementById('proc-list-view').style.display='none';
+  var dv=document.getElementById('proc-detail-view');
+  dv.style.display='block';
+  dv.innerHTML=
+    '<button class="back" onclick="backToList()">→ חזרה לכל התהליכים</button>'+
+    '<div class="card">'+
+      '<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">'+
+        '<div style="width:52px;height:52px;border-radius:12px;background:'+p.bg+';display:flex;align-items:center;justify-content:center;font-size:26px">'+p.icon+'</div>'+
+        '<div><div style="font-size:20px;font-weight:700;color:'+p.color+'">'+p.title+'</div><div style="font-size:13px;color:var(--gray)">'+p.sub+'</div></div>'+
+      '</div>'+
+      '<div class="two" style="margin-bottom:4px">'+
+        '<div style="background:var(--grayl);border-radius:8px;padding:10px 12px"><div style="font-size:11px;color:var(--gray);margin-bottom:3px">זכאות</div><div style="font-size:12px;font-weight:500">'+p.elig+'</div></div>'+
+        '<div style="background:var(--grayl);border-radius:8px;padding:10px 12px"><div style="font-size:11px;color:var(--gray);margin-bottom:3px">תאריכים כלליים</div><div style="font-size:12px;font-weight:500">'+p.period+'</div></div>'+
+      '</div>'+
+
+      // ── EMBEDDED DATE CALCULATOR ──
+      '<div style="background:'+p.bg+';border-radius:12px;padding:14px 16px;margin:14px 0;border:1.5px solid rgba(0,0,0,.07)">'+
+        '<div style="font-size:14px;font-weight:700;color:'+p.color+';margin-bottom:10px;display:flex;align-items:center;gap:7px">'+
+          '📅 מחשבון תאריכים — הזן/י תאריך לקבלת מועדים מדויקים'+
+        '</div>'+
+        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">'+
+          '<span style="font-size:13px;font-weight:600;white-space:nowrap">'+dateLabel+'</span>'+
+          buildDateSelects('dd','detailCalc(\''+key+'\')')+
+        '</div>'+
+        '<div id="dd-res" style="min-height:20px"></div>'+
+      '</div>'+
+
+      '<div class="stitle">👥 משתתפים</div><div class="parts">'+partsH+'</div>'+
+      '<div class="stitle">📄 פרקי הטופס</div><div class="chapters">'+chsH+'</div>'+
+      '<div class="stitle">📋 טפסים במערכת</div><div class="flist">'+formsH+'</div>'+
+      '<div class="sts-row"><span style="color:var(--gray)">סטאטוס ראשי:</span><span class="bdg bg-blue">'+p.sm+'</span><span style="color:var(--gray);margin-right:6px">סטאטוס משני:</span><span class="bdg bg-blue">'+p.ss+'</span></div>'+
+      '<div class="stitle">💡 דגשים חשובים</div>'+notesH+
+    '</div>';
+
+  // Trigger initial calc
+  setTimeout(function(){detailCalc(key);},10);
+}
+
+function backToList(){
+  document.getElementById('proc-list-view').style.display='block';
+  document.getElementById('proc-detail-view').style.display='none';
+}
+
+// ─── DATE CALC (list view) ───
+var dcProc='';
+(function(){
+  var today=new Date(), cur=today.getFullYear();
+  var dy=document.getElementById('dcD');
+  for(var i=1;i<=31;i++){var o=document.createElement('option');o.value=i;o.textContent=i;if(i===15)o.selected=true;dy.appendChild(o);}
+  var yr=document.getElementById('dcY');
+  for(var y=cur-5;y<=cur+3;y++){var o=document.createElement('option');o.value=y;o.textContent=y;if(y===cur)o.selected=true;yr.appendChild(o);}
+  document.getElementById('dcM').value=today.getMonth()+1;
+})();
+
+function dcPick(p){
+  dcProc=p;
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
+  document.getElementById('dc-'+p).classList.add('on');
+  var lbls={annual:'📆 תאריך תחילת תפקיד:',new_emp:'📆 תאריך תחילת מעמד זמני:',toward_year:'📆 תאריך תחילת מעמד זמני:',toward_perm:'📆 תאריך תחילת מעמד זמני:'};
+  document.getElementById('dcLbl').textContent=lbls[p];
+  document.getElementById('dcRow').style.display='flex';
+  dcCalc();
+}
+
+function dcGD(){return new Date(+document.getElementById('dcY').value,+document.getElementById('dcM').value-1,+document.getElementById('dcD').value);}
+function dcF(d){return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear();}
+function dcAM(d,m){var r=new Date(d);r.setMonth(r.getMonth()+m);return r;}
+
+function dcForms(arr){
+  return'<div class="fl">'+arr.map(function(f){
+    return'<div class="fi'+(f.p?' pri':'')+'"><span class="fbg '+f.c+'">'+f.r+'</span><span class="fn">'+f.n+'</span>'+(f.p?'<span class="fnote">← פותחים רק אותו</span>':'')+'</div>';
+  }).join('')+'</div>';
+}
+
+function dcBlk(theme,ico,title,sub,rows,forms,sSub,note){
+  var h='<div class="drb '+theme+'">'+
+    '<div class="drb-hd"><div class="drb-ico">'+ico+'</div><div><div class="drb-t">'+title+'</div><div class="drb-s">'+sub+'</div></div></div>'+
+    '<div class="drb-bd">';
+  rows.forEach(function(r){h+='<div class="drow2"><span class="dl">'+r.l+'</span><span class="dv">'+r.v+'</span></div>';});
+  h+=dcForms(forms);
+  h+='<div class="al al-b" style="margin-top:8px"><span>📌</span><span>סטאטוס ראשי: <strong>ממתין להערכה</strong> · סטאטוס משני: <strong>'+sSub+'</strong></span></div>';
+  if(note)h+='<div class="al al-g" style="margin-top:5px"><span>ℹ️</span><span>'+note+'</span></div>';
+  h+='</div></div>';
+  return h;
+}
+
+function dcCalc(){
+  if(!dcProc)return;
+  var s=dcGD(),res=document.getElementById('dcRes'),h='';
+  var today=new Date();
+
+  if(dcProc==='annual'){
+    var yr=today.getFullYear(), oneY=dcAM(s,12);
+    if(today<oneY){
+      var rem=Math.ceil((oneY-today)/(1000*60*60*24*30.5));
+      h='<div class="al al-a">⚠️ העובד/ת עדיין לא עומד/ת בדרישת ותק שנה. נותרו כ-<strong>'+rem+'</strong> חודשים עד לזכאות.</div>';
+    } else {
+      var yrs=Math.floor((today-s)/(1000*60*60*24*365.25));
+      h=dcBlk('t-blue','📋','הערכה שנתית','קבועים',
+        [{l:'תוקף תהליך',v:'1.1.'+yr+' — 31.12.'+yr},
+         {l:'יעד לביצוע הערכה',v:dcF(new Date(yr,1,28))},
+         {l:'ותק נוכחי',v:yrs+' שנים'}],
+        [{n:'הערכה שנתית — מנהל/ת ישיר/ה',r:'מנהל/ת ישיר/ה',c:'fg',p:true},{n:'הערכה שנתית — עצמית',r:'עובד/ת',c:'fb'},{n:'הערכה שנתית — מנהל/ת מקצועי/ת',r:'מנהל/ת מקצועי/ת',c:'fa'}],
+        'שיוך מעריך מקצועי','לאחר פתיחה — לשייך מעריך מקצועי מתוך הטופס');
+    }
+  } else if(dcProc==='new_emp'){
+    var c=dcAM(s,3),e=dcAM(s,6),months=Math.floor((today-s)/(1000*60*60*24*30.5));
+    h=dcBlk('t-teal','🌱','עובד/ת חדש/ה','3 חודשים',
+      [{l:'חלון פתיחת תהליך',v:dcF(s)+' — '+dcF(c)},
+       {l:'תוקף תהליך (לשים בטופס)',v:dcF(c)},
+       {l:'יעד אחרון לביצוע',v:dcF(e)},
+       {l:'ותק נוכחי',v:months+' חודשים'}],
+      [{n:'הערכה לעובד/ת חדשה — מנהל/ת ישיר/ה',r:'מנהל/ת ישיר/ה',c:'fg',p:true},{n:'הערכה לעובד/ת חדשה — עצמית',r:'עובד/ת',c:'fb'}],
+      'ממתין להערכה','הערכה מילולית. פרק התפתחות — חובה. אין שיוך מעריך מקצועי.');
+  } else if(dcProc==='toward_year'){
+    var o=dcAM(s,9),e=dcAM(s,12),months=Math.floor((today-s)/(1000*60*60*24*30.5));
+    h=dcBlk('t-blue','📅','לקראת שנה','9 חודשים',
+      [{l:'תאריך פתיחת תהליך',v:dcF(o)},
+       {l:'תוקף תהליך (לשים בטופס)',v:dcF(o)},
+       {l:'יעד אחרון לביצוע',v:dcF(e)},
+       {l:'ותק נוכחי',v:months+' חודשים'}],
+      [{n:'הערכה לקראת שנה — מנהל/ת ישיר/ה',r:'מנהל/ת ישיר/ה',c:'fg',p:true},{n:'הערכה לקראת שנה — עצמית',r:'עובד/ת',c:'fb'},{n:'הערכה לקראת שנה — מקצועית',r:'מנהל/ת מקצועי/ת',c:'fa'},{n:'הערכה לקראת שנה — מנהל/ת עקיף/ה',r:'מנהל/ת עקיף/ה',c:'fgr'}],
+      'שיוך מעריך מקצועי','כולל המלצה להמשך העסקה. פרק התפתחות — חובה.');
+  } else {
+    var og=dcAM(s,32),eg=dcAM(s,35),od=dcAM(s,22),ed=dcAM(s,25);
+    var months=Math.floor((today-s)/(1000*60*60*24*30.5));
+    h='<div class="drb t-purple">'+
+      '<div class="drb-hd"><div class="drb-ico">🏁</div><div><div class="drb-t">לקראת קביעות</div><div class="drb-s">32 / 22 חודשים · ותק נוכחי: '+months+' חודשים</div></div></div>'+
+      '<div class="drb-bd">'+
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">'+
+      '<div style="background:var(--grayl);border-radius:8px;padding:10px">'+
+        '<div style="font-size:11px;font-weight:700;color:var(--purple);margin-bottom:6px">👥 כלל העובדים</div>'+
+        '<div class="drow2"><span class="dl">פתיחת תהליך</span><span class="dv" style="color:var(--purple)">'+dcF(og)+'</span></div>'+
+        '<div class="drow2"><span class="dl">יעד לביצוע</span><span class="dv" style="color:var(--purple)">'+dcF(eg)+'</span></div></div>'+
+      '<div style="background:var(--grayl);border-radius:8px;padding:10px">'+
+        '<div style="font-size:11px;font-weight:700;color:var(--purple);margin-bottom:6px">🩺 רופאים</div>'+
+        '<div class="drow2"><span class="dl">פתיחת תהליך</span><span class="dv" style="color:var(--purple)">'+dcF(od)+'</span></div>'+
+        '<div class="drow2"><span class="dl">יעד לביצוע</span><span class="dv" style="color:var(--purple)">'+dcF(ed)+'</span></div></div>'+
+      '</div>'+
+      dcForms([{n:'הערכה לקראת קביעות — מנהל/ת ישיר/ה',r:'מנהל/ת ישיר/ה',c:'fg',p:true},{n:'הערכה לקראת קביעות — עצמית',r:'עובד/ת',c:'fb'},{n:'הערכה לקראת קביעות — מקצועית',r:'מנהל/ת מקצועי/ת',c:'fa'},{n:'הערכה לקראת קביעות — מנהל/ת עקיף/ה',r:'מנהל/ת עקיף/ה',c:'fgr'},{n:'הערכה לקראת קביעות — מש"א',r:'מש"א',c:'fp'}])+
+      '<div class="al al-b" style="margin-top:8px"><span>📌</span><span>סטאטוס ראשי: <strong>ממתין להערכה</strong> · סטאטוס משני: <strong>שיוך מעריך מקצועי</strong></span></div>'+
+      '<div class="al al-g" style="margin-top:5px"><span>ℹ️</span><span>פרק התפתחות — חובה. כולל שאלת חיסונים בטופס מש"א. לאחר מש"א — נשלח מכתב לעובד/ת.</span></div>'+
+      '</div></div>';
+  }
+  res.innerHTML=h;
+}
+
+// ─── TROUBLESHOOT ───
+var SOLS={
+  noform:{t:'לא נפתח טופס לעובד/ת',steps:['וידוא שהעובד/ת מוגדר/ת כפעיל/ה ב-SAP','פתיחה ידנית של טופס מנהל/ת ישיר/ה עבור העובד/ת','הגדרת תאריכים נכונים ושמירה','וידוא שהסטאטוס תקין לאחר השמירה']},
+  nodash:{t:'מנהל/ת לא רואה עובד/ת בדשבורד',steps:['בדיקה שהמנהל/ת מוגדר/ת כמנהל/ת במבנה הארגוני ב-SAP','אדם שאינו מנהל/ת ב-SAP לא יכול לראות עובדים בדשבורד','בדיקה שהעובד/ת מדווח/ת ישירות למנהל/ת זה/ו במבנה הארגוני','לפנות לפיתוח ארגוני לעדכון הרשאות אם נדרש']},
+  wrongpro:{t:'שיוך מעריך מקצועי לא תקין',steps:['אפשרות א: ביטול השיוך מתוך הטופס שנשלח למעריך המקצועי','אפשרות ב: שינוי סטאטוס הטופס ל-"נדחה" — הטופס ייסגר אוטומטית','לאחר הביטול — שיוך מחדש למעריך/ה הנכון/ה','וידוא שהטופס נשלח לנמען הנכון']},
+  reopen:{t:'טופס הושלם — לפתוח לעריכה',steps:['כניסה לטופס הרלוונטי','שינוי סטאטוס ראשי ל: בתהליך','שינוי סטאטוס משני ל: שיחת הערכה','שמירה — הטופס יהיה פתוח לעריכה מחדש']},
+  nosee:{t:'מנהל/ת לא רואה טופס אחרי שינוי מנהל',steps:['בדיקה שהמנהל/ת החדש/ה מוגדר/ת כמנהל/ת ב-SAP','אדם שאינו מנהל/ת ב-SAP לא יכול לבצע הערכות','בדיקת עדכון המבנה הארגוני','פנייה לפיתוח ארגוני לסיוע בהגדרות ההרשאות']},
+  tech:{t:'טופס לא נשלח / בעיה טכנית',steps:['פנייה דרך מרכז התמיכה עם תיאור הבעיה','לצרף צילום מסך של השגיאה אם אפשרי','ניתן לפנות ישירות: ענת אוצ׳קיר 052-8212928','או: אופיר רובין 052-4760112']}
+};
+
+function sol(k){
+  document.querySelectorAll('.prob').forEach(function(p){p.classList.remove('on');});
+  document.getElementById('pb-'+k).classList.add('on');
+  var s=SOLS[k];
+  var stH=s.steps.map(function(st,i){
+    return'<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--graye);font-size:14px;align-items:flex-start">'+
+      '<div style="min-width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;margin-top:1px">'+(i+1)+'</div>'+
+      '<span>'+st+'</span></div>';
+  }).join('');
+  var box=document.getElementById('solbox');
+  box.style.display='block';
+  box.innerHTML='<div class="sol-t">✅ '+s.t+'</div>'+stH;
+}
+
+// ─── SEARCH ───
+var KB=[
+  {q:['פתיחת טופס','פותחים טופס','טופס חדש','פתיחת תהליך'],t:'פתיחת טופס הערכה חדש',b:'פותחים <strong>רק</strong> את טופס מנהל/ת ישיר/ה. שאר הטפסים נוצרים אוטומטית. סטאטוס: ממתין להערכה + שיוך מעריך מקצועי. לעובד חדש — ממתין להערכה + ממתין להערכה (ללא שיוך).',pg:'manage'},
+  {q:['שינוי מנהל','לשנות מנהל','החלפת מנהל'],t:'שינוי מנהל/ת בטופס קיים',b:'כניסה לטופס → שינוי נתוני כותרת → ערוך → בחירת מנהל/ת חדש/ה → שמירה → שמירה נוספת. שינוי זה הוא באחריות מנהל/ת מש"א.',pg:'manage'},
+  {q:['מנהל לא רואה עובד','לא רואה בדשבורד'],t:'מנהל/ת לא רואה עובד/ת בדשבורד',b:'לבדוק שהמנהל/ת מוגדר/ת כמנהל/ת במבנה הארגוני ב-SAP. אדם שאינו מנהל/ת ב-SAP לא יכול לראות עובדים. לוודא גם שהעובד/ת מדווח/ת ישירות למנהל/ת זה/ו.',pg:'issues'},
+  {q:['סגירת טופס','לסגור טופס','נסגר ולא הושלם','סוגרים'],t:'סגירת טופס',b:'סטאטוס ראשי: הושלם + משני: נסגר ולא הושלם. <strong>אסור למחוק!</strong> יש לסגור את כל הטפסים: אב + עצמי + מקצועי + עקיף + מש"א.',pg:'manage'},
+  {q:['סטאטוס נדחה','מה זה נדחה','נדחה'],t:'סטאטוס "נדחה"',b:'סטאטוס חדש 2026 לטופס מנהל/ת מקצועי/ת בלבד. משמש כאשר שויך בטעות. לאחר שינוי לסטאטוס זה — הטופס ייסגר אוטומטית.',pg:'statuses'},
+  {q:['הוצאת דוח','מוציאים דוח','דוח מחוזי'],t:'הוצאת דוח מהמערכת',b:'כניסה לכפתור "המדרגות" → כתיבת RUBIN_OF ושמירה → בחירת הווריאנט הרצוי → אישור ושמירה → הגדרת אזור עובדים → לחיצה על כפתור ריצה.',pg:'reports'},
+  {q:['טופס הושלם','לפתוח לעריכה','פתוח לעריכה'],t:'פתיחת טופס שהושלם לעריכה',b:'שינוי סטאטוס ראשי ל"בתהליך" + משני ל"שיחת הערכה". לאחר שמירה הטופס יהיה פתוח מחדש.',pg:'issues'},
+  {q:['שיוך מקצועי','לשייך מעריך','שיוך מעריך'],t:'שיוך מעריך מקצועי',b:'כניסה לטופס מנהל/ת ישיר/ה בסטאטוס "שיוך מעריך מקצועי" → בחירת המעריך/ה מהרשימה → שמירה. לביטול: דחיית הטופס מהנמען או שינוי ל"נדחה".',pg:'manage'},
+  {q:['הערכה שנתית','תהליך שנתי','קבועים'],t:'הערכה שנתית — קבועים',b:'ותק שנה ומעלה, דרג ניהולי ללא 5, עובד/ת פעיל/ה. תקופה: 1.1–31.12. 3 מעריכים: מנהל ישיר, עצמי, מנהל מקצועי.',pg:'processes'},
+  {q:['עובד חדש','עובדת חדשה'],t:'הערכה לעובד/ת חדש/ה',b:'3 חודשים ממועד תחילת מעמד זמני. הערכה מילולית. פרק התפתחות חובה. 2 מעריכים: מנהל ישיר + עצמי. אין שיוך מקצועי.',pg:'processes'},
+  {q:['קביעות','לקראת קביעות'],t:'הערכה לקראת קביעות',b:'כלל עובדים: 32 חודשים. רופאים: 22 חודשים. 5 מעריכים. לאחר מש"א — נשלח מכתב לעובד/ת. כולל שאלת חיסונים.',pg:'processes'},
+  {q:['בעיה טכנית','תקלה','לא נשלח'],t:'בעיה טכנית',b:'פנייה דרך מרכז התמיכה. ניתן לפנות ישירות: ענת אוצ׳קיר 052-8212928 | אופיר רובין 052-4760112.',pg:'issues'},
+];
+
+function doSearch(){
+  var q=document.getElementById('si').value.trim().toLowerCase();
+  var res=document.getElementById('sr');
+  if(!q){res.innerHTML='';return;}
+  var found=KB.filter(function(item){
+    return item.q.some(function(kw){return q.includes(kw)||kw.includes(q);})
+      ||item.t.toLowerCase().includes(q)||item.b.toLowerCase().includes(q);
+  });
+  if(!found.length){
+    res.innerHTML='<div style="text-align:center;padding:40px;color:var(--gray)">😔 לא נמצאו תוצאות. נסה/י: טופס, מנהל, סטאטוס, דוח</div>';
+    return;
+  }
+  res.innerHTML=found.map(function(r){
+    return'<div class="sres"><div class="sres-t">'+r.t+'</div><div class="sres-b">'+r.b+'</div>'+
+      '<div class="sres-go"><button onclick="nav(\''+r.pg+'\')">← צפה בעמוד המלא</button></div></div>';
+  }).join('');
+}
+
+function qs(q){document.getElementById('si').value=q;doSearch();}
+</script>
+</body>
+</html>
